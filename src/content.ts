@@ -2,7 +2,8 @@
 // Cards carry a `media` object so later modules can use video clips
 // ({type: "video"}) and scenario drills can add their own fields.
 
-export type Media = { type: 'image' | 'video'; src: string; alt: string; poster?: string }
+/** `sound: true` means the clip needs audio to answer (shown with a tap-for-sound button). */
+export type Media = { type: 'image' | 'video'; src: string; alt: string; poster?: string; sound?: boolean }
 
 export type Card = {
   id: string

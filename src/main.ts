@@ -20,7 +20,9 @@ function media(c: Card, cls = '') {
   const src = mediaUrl(c.media.src)
   if (c.media.type === 'video') {
     const poster = c.media.poster ? ` poster="${mediaUrl(c.media.poster)}"` : ''
-    return `<video class="media ${cls}" src="${src}"${poster} muted loop autoplay playsinline disablepictureinpicture preload="metadata" aria-label="Example clip"></video>`
+    const video = `<video class="media ${cls}" src="${src}"${poster} muted loop autoplay playsinline disablepictureinpicture preload="metadata" aria-label="Example clip"></video>`
+    if (!c.media.sound) return video
+    return `<div class="sound-wrap">${video}<button type="button" class="sound-btn" aria-pressed="false">🔊 Tap for sound</button></div>`
   }
   return `<img class="media ${cls}" src="${src}" alt="Example shot" loading="lazy" />`
 }
@@ -42,7 +44,22 @@ function watchVideos() {
   })
 }
 
-const question = (m: Module, category: string) => m.questions?.[category] ?? `Which ${category} is this?`
+const question = (m: Module, c: Card) =>
+  (m.questions?.[c.category] ?? `Which ${c.category} is this?`) + (c.media.sound ? ' Turn the sound on.' : '')
+
+// Sound toggle for clips that need audio. Restarting the clip lets the learner hear it from the top.
+app.addEventListener('click', (e) => {
+  const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.sound-btn')
+  if (!btn) return
+  const v = btn.parentElement!.querySelector('video')!
+  v.muted = !v.muted
+  if (!v.muted) {
+    v.currentTime = 0
+    v.play().catch(() => {})
+  }
+  btn.setAttribute('aria-pressed', String(!v.muted))
+  btn.textContent = v.muted ? '🔊 Tap for sound' : '🔇 Mute'
+})
 
 function moduleStats(m: Module) {
   const keys = m.cards.map((c) => cardKey(m, c))
@@ -185,7 +202,7 @@ function next(s: Session) {
     <div class="study">
       <div class="frame">${media(card, 'question')}</div>
       <div class="panel">
-        <p class="ask">${esc(question(m, card.category))}</p>
+        <p class="ask">${esc(question(m, card))}</p>
         <div class="choices">
           ${choices
             .map((c, i) => `<button class="choice" data-id="${c.id}"><kbd>${i + 1}</kbd>${esc(c.term)}</button>`)

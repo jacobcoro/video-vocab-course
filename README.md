@@ -18,8 +18,9 @@ Pushing to `main` deploys to GitHub Pages (`.github/workflows/pages.yml`).
 
 ## Content
 
-- `content/modules/NN-name.json` — one file per module. Each card has `id`, `term`, `category`, `definition`, `use_when`, `prompt_phrase` and `media` (`{type: "image" | "video", src, alt, poster?}`), so later modules can use video clips. The module's `drill` names the drill type and optional `questions` sets the question text per category.
+- `content/modules/NN-name.json` — one file per module. Each card has `id`, `term`, `category`, `definition`, `use_when`, `prompt_phrase` and `media` (`{type: "image" | "video", src, alt, poster?, sound?}`; `sound: true` adds a tap-for-sound button), so later modules can use video clips. The module's `drill` names the drill type and optional `questions` sets the question text per category.
 - `public/images/<module>/` — WebP example images and video posters; `public/videos/<module>/` — short muted MP4 clips. All generated with Higgsfield.
 - `content/generation-log.jsonl` — every generation (job id, model, credits, used or rejected and why).
+- `content/llm-cost-log.jsonl` — every OpenRouter call made at build time (model, tokens, USD cost). The site itself calls no LLM.
 
 Curriculum: `docs/curriculum.md`.

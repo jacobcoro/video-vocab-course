@@ -1,6 +1,6 @@
 // Reverse-engineer drill: watch a real ad (embedded from its official source), label each shot,
 // then compare with the stored answer key. Missed terms go into the flashcard queue as due now.
-import { cardKey, findCard, getModule, type Drill, type DrillItem } from './content'
+import { cardKey, findCard, getModule, type ShotDrill as Drill, type DrillItem } from './content'
 import * as store from './store'
 
 const esc = (s: string) =>

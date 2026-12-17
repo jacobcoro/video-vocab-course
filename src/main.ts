@@ -1,6 +1,7 @@
 import './style.css'
 import { cardKey, drillsForModule, getDrill, getModule, mediaUrl, modules, type Card, type Module } from './content'
 import { drillItem, drillList } from './drill'
+import { diagnoseItem, diagnoseList } from './diagnose'
 import * as store from './store'
 import { initSync, isSignedInHere } from './sync-ui'
 
@@ -324,6 +325,10 @@ function route() {
   const [, page, id, sub] = location.hash.split('/')
   if (page === 'admin') return void import('./admin').then((a) => a.admin(app))
   const d = page === 'drill' && id ? getDrill(id) : undefined
+  if (d?.kind === 'diagnose') {
+    const it = sub ? d.items.find((x) => x.id === sub) : undefined
+    return it ? diagnoseItem(app, d, it) : diagnoseList(app, d)
+  }
   const item = d && sub ? d.items.find((x) => x.id === sub) : undefined
   if (d && item) return drillItem(app, d, item)
   if (d) return drillList(app, d)

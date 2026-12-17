@@ -84,14 +84,45 @@ export type DrillItem = {
   shots: DrillShot[]
 }
 
-export type Drill = {
+/** Reverse-engineer drill: label each shot of a real ad. */
+export type ShotDrill = {
   id: string
+  kind?: 'shots'
   module: string
   title: string
   intro: string
   fields: DrillField[]
   items: DrillItem[]
 }
+
+/** Diagnose drill: read an ad's numbers and retention curve, pick the problem and the fix. */
+export type Choice = { options: string[]; answer: number }
+export type DiagnoseItem = {
+  id: string
+  title: string
+  platform: string
+  /** [label, value] rows shown as a table. */
+  numbers: [string, string][]
+  /** Share of impressions still watching at second t (illustrative). */
+  curve: { t: number; pct: number }[]
+  marker?: { t: number; label: string }
+  diagnosis: Choice
+  fix: Choice
+  explain: string
+  sources: Source[]
+  /** Card keys ("<module>/<card>") pushed into the review queue when the item is missed. */
+  concepts: string[]
+}
+export type DiagnoseDrill = {
+  id: string
+  kind: 'diagnose'
+  module: string
+  title: string
+  intro: string
+  items: DiagnoseItem[]
+}
+
+export type Drill = ShotDrill | DiagnoseDrill
 
 const drillFiles = import.meta.glob<Drill>('../content/drills/*.json', { eager: true, import: 'default' })
 export const drills: Drill[] = Object.values(drillFiles)

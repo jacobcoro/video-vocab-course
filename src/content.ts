@@ -21,6 +21,8 @@ export type Module = {
   summary: string
   drill: string
   categories: string[]
+  /** Optional question text per category, e.g. {"shot size": "Which shot size is this?"}. */
+  questions?: Record<string, string>
   lesson: string[]
   cards: Card[]
 }

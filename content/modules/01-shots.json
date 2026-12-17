@@ -5,6 +5,7 @@
   "summary": "Name how much of the scene the frame shows (shot size) and where the camera sits (angle and framing). Every example is the same UGC skincare scene, so only the framing changes.",
   "drill": "name-this-shot",
   "categories": ["shot size", "angle/framing"],
+  "questions": {"shot size": "Which shot size is this?", "angle/framing": "Which angle or framing is this?"},
   "lesson": [
     "Shot size is how much of the person or scene fills the frame. Wider shots show place and context; tighter shots show emotion and detail.",
     "Angle is where the camera sits relative to the subject: above, below, level, tilted, or through someone's eyes.",

@@ -141,3 +141,37 @@ ol.missed li { margin: 0.3rem 0; }
 .sources { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
 .sources a { color: var(--muted); }
 .example { font-size: 0.85rem; margin-top: 0.3rem; }
+
+/* Diagnose drill */
+.diag { display: grid; gap: 1rem; }
+.numbers { border-collapse: collapse; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); font-size: 0.92rem; }
+.numbers th, .numbers td { text-align: left; padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--line); }
+.numbers th { font-weight: 500; color: var(--muted); }
+.numbers td { font-weight: 600; font-variant-numeric: tabular-nums; }
+.chart { margin: 1rem 0 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.75rem; }
+.chart-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
+.chart-box { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .tick { fill: var(--muted); font-size: 12px; }
+.chart .series { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+.chart .val { fill: var(--fg); font-size: 12px; font-weight: 600; }
+.chart .ref { stroke: var(--muted); stroke-width: 1; }
+.chart .ref-label { fill: var(--muted); font-size: 11px; }
+.chart .cross { stroke: var(--muted); stroke-width: 1; }
+.chart .hit { fill: transparent; cursor: crosshair; }
+.chart .tip { position: absolute; transform: translate(-50%, -130%); background: var(--fg); color: #fff; font-size: 0.8rem; padding: 0.25rem 0.5rem; border-radius: 6px; white-space: nowrap; pointer-events: none; }
+.chart-table { margin-top: 0.4rem; font-size: 0.85rem; }
+.chart-table table { border-collapse: collapse; margin-top: 0.3rem; }
+.chart-table td, .chart-table th { padding: 0.2rem 0.8rem 0.2rem 0; text-align: left; font-variant-numeric: tabular-nums; }
+.pick { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 0.6rem 0.8rem 0.8rem; margin: 0 0 0.8rem; }
+.pick legend { font-weight: 700; padding: 0 0.3rem; }
+.opt { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.55rem 0.5rem; border-radius: 8px; cursor: pointer; min-height: 44px; }
+.opt:hover { background: var(--bg); }
+.opt input { margin-top: 0.25rem; }
+.opt.right { background: var(--ok-bg); outline: 1px solid var(--ok); }
+.opt.wrong { background: var(--bad-bg); outline: 1px solid var(--bad); }
+@media (min-width: 900px) {
+  .diag { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}

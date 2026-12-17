@@ -1,0 +1,953 @@
+{
+  "id": "diagnose-metrics",
+  "kind": "diagnose",
+  "module": "04-hooks-metrics",
+  "title": "Diagnose the metrics",
+  "intro": "Each case shows one ad's numbers and its retention curve. Pick what is wrong and the best fix, then read why. All numbers are illustrative; the rules come from the sources linked in each answer. Concepts you miss go into your review queue.",
+  "items": [
+    {
+      "id": "weak-hook",
+      "title": "Serum ad, week 1",
+      "platform": "Meta",
+      "numbers": [
+        [
+          "Impressions",
+          "40,000"
+        ],
+        [
+          "3-second plays",
+          "5,600"
+        ],
+        [
+          "Hook rate",
+          "14%"
+        ],
+        [
+          "ThruPlays",
+          "2,240"
+        ],
+        [
+          "Hold rate",
+          "40%"
+        ],
+        [
+          "CTR",
+          "0.9%"
+        ]
+      ],
+      "curve": [
+        {
+          "t": 0,
+          "pct": 100
+        },
+        {
+          "t": 1,
+          "pct": 30
+        },
+        {
+          "t": 2,
+          "pct": 19
+        },
+        {
+          "t": 3,
+          "pct": 14
+        },
+        {
+          "t": 4,
+          "pct": 13.3
+        },
+        {
+          "t": 5,
+          "pct": 12.6
+        },
+        {
+          "t": 6,
+          "pct": 11.9
+        },
+        {
+          "t": 7,
+          "pct": 11.3
+        },
+        {
+          "t": 8,
+          "pct": 10.7
+        },
+        {
+          "t": 9,
+          "pct": 10.1
+        },
+        {
+          "t": 10,
+          "pct": 9.6
+        },
+        {
+          "t": 11,
+          "pct": 9.1
+        },
+        {
+          "t": 12,
+          "pct": 8.6
+        },
+        {
+          "t": 13,
+          "pct": 8.2
+        },
+        {
+          "t": 14,
+          "pct": 7.7
+        },
+        {
+          "t": 15,
+          "pct": 7.3
+        },
+        {
+          "t": 16,
+          "pct": 6.9
+        },
+        {
+          "t": 17,
+          "pct": 6.6
+        },
+        {
+          "t": 18,
+          "pct": 6.2
+        },
+        {
+          "t": 19,
+          "pct": 5.9
+        },
+        {
+          "t": 20,
+          "pct": 5.6
+        }
+      ],
+      "diagnosis": {
+        "options": [
+          "Weak hook",
+          "Weak hold / pacing",
+          "Weak offer or CTA",
+          "Creative fatigue"
+        ],
+        "answer": 0
+      },
+      "fix": {
+        "options": [
+          "Rewrite the opening line and test a new first frame",
+          "Double the budget",
+          "Cut the middle of the video",
+          "Change the CTA button colour"
+        ],
+        "answer": 0
+      },
+      "explain": "Only 14% of impressions became 3-second plays. Billo's H1 2026 Meta average was 25.44%, and it advises reworking the opening before adding budget when hook rate is below 21%. The people who do stop stay well (40% hold), so the body is fine. Billo suggests testing one lever at a time: swap the first frame or rewrite the opening text.",
+      "sources": [
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        }
+      ],
+      "concepts": [
+        "04-hooks-metrics/hook-rate",
+        "04-hooks-metrics/first-frame"
+      ]
+    },
+    {
+      "id": "pacing",
+      "title": "Serum ad, 25-second cut",
+      "platform": "Meta",
+      "numbers": [
+        [
+          "Impressions",
+          "20,000"
+        ],
+        [
+          "3-second plays",
+          "6,400"
+        ],
+        [
+          "Hook rate",
+          "32%"
+        ],
+        [
+          "ThruPlays",
+          "640"
+        ],
+        [
+          "Hold rate",
+          "10%"
+        ],
+        [
+          "CTR",
+          "0.6%"
+        ]
+      ],
+      "curve": [
+        {
+          "t": 0,
+          "pct": 100
+        },
+        {
+          "t": 1,
+          "pct": 60
+        },
+        {
+          "t": 2,
+          "pct": 42
+        },
+        {
+          "t": 3,
+          "pct": 32
+        },
+        {
+          "t": 4,
+          "pct": 22
+        },
+        {
+          "t": 5,
+          "pct": 15
+        },
+        {
+          "t": 6,
+          "pct": 11
+        },
+        {
+          "t": 7,
+          "pct": 8.5
+        },
+        {
+          "t": 8,
+          "pct": 7
+        },
+        {
+          "t": 10,
+          "pct": 5.5
+        },
+        {
+          "t": 12,
+          "pct": 4.6
+        },
+        {
+          "t": 15,
+          "pct": 3.2
+        },
+        {
+          "t": 20,
+          "pct": 2.6
+        },
+        {
+          "t": 25,
+          "pct": 2.2
+        }
+      ],
+      "diagnosis": {
+        "options": [
+          "Weak hook",
+          "Weak hold / pacing",
+          "Wrong platform",
+          "Creative fatigue"
+        ],
+        "answer": 1
+      },
+      "fix": {
+        "options": [
+          "Get to the product sooner and cut the slow scenes right after the hook",
+          "Write a new hook",
+          "Raise the bid",
+          "Make the video longer"
+        ],
+        "answer": 0
+      },
+      "explain": "The hook works (32%, above Billo's 30% bar), then viewers leave right after second 3: only 10% of hooked viewers reach a ThruPlay. Billo calls a high hook with hold under 25% a pacing problem. Its usual fixes are getting to the product sooner, cutting slow scenes right after the hook, adding captions, and making sure the second beat delivers what the hook promised.",
+      "sources": [
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        }
+      ],
+      "concepts": [
+        "04-hooks-metrics/hold-rate",
+        "04-hooks-metrics/pacing",
+        "04-hooks-metrics/payoff"
+      ]
+    },
+    {
+      "id": "weak-cta",
+      "title": "Serum ad, no end card",
+      "platform": "TikTok",
+      "numbers": [
+        [
+          "Impressions",
+          "50,000"
+        ],
+        [
+          "Hook rate (2-s views)",
+          "38%"
+        ],
+        [
+          "Hold rate (6-s ÷ 2-s)",
+          "61%"
+        ],
+        [
+          "Completion rate",
+          "22%"
+        ],
+        [
+          "CTR",
+          "0.2%"
+        ],
+        [
+          "Last 3 seconds",
+          "product shot, no CTA"
+        ]
+      ],
+      "curve": [
+        {
+          "t": 0,
+          "pct": 100
+        },
+        {
+          "t": 1,
+          "pct": 62
+        },
+        {
+          "t": 2,
+          "pct": 38
+        },
+        {
+          "t": 3,
+          "pct": 34
+        },
+        {
+          "t": 4,
+          "pct": 30
+        },
+        {
+          "t": 5,
+          "pct": 27
+        },
+        {
+          "t": 6,
+          "pct": 23
+        },
+        {
+          "t": 8,
+          "pct": 20
+        },
+        {
+          "t": 10,
+          "pct": 17
+        },
+        {
+          "t": 12,
+          "pct": 15
+        },
+        {
+          "t": 15,
+          "pct": 11
+        }
+      ],
+      "diagnosis": {
+        "options": [
+          "Weak hook",
+          "Weak hold / pacing",
+          "Weak offer or CTA",
+          "Wrong audience"
+        ],
+        "answer": 2
+      },
+      "fix": {
+        "options": [
+          "End with one clear call to action and the offer",
+          "Shorten the hook",
+          "Add more scenes",
+          "Lower the frequency"
+        ],
+        "answer": 0
+      },
+      "explain": "People stop and keep watching (strong hook, hold and completion) but almost nobody clicks, and the video never asks them to. TikTok's proven structure is a hook, your selling points, and a clear call-to-action at the end. Billo warns that a strong hook does not guarantee sales: hook rate did not predict CTR on its own.",
+      "sources": [
+        {
+          "label": "TikTok: Creative best practices",
+          "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+        },
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        }
+      ],
+      "concepts": [
+        "04-hooks-metrics/ctr",
+        "04-hooks-metrics/cta"
+      ]
+    },
+    {
+      "id": "landing-page",
+      "title": "Serum ad, new shop page",
+      "platform": "TikTok",
+      "numbers": [
+        [
+          "Impressions",
+          "40,000"
+        ],
+        [
+          "CTR",
+          "2.4%"
+        ],
+        [
+          "Clicks",
+          "960"
+        ],
+        [
+          "Purchases",
+          "4"
+        ],
+        [
+          "CPA",
+          "$150"
+        ],
+        [
+          "Target CPA",
+          "$30"
+        ]
+      ],
+      "curve": [
+        {
+          "t": 0,
+          "pct": 100
+        },
+        {
+          "t": 1,
+          "pct": 64
+        },
+        {
+          "t": 2,
+          "pct": 41
+        },
+        {
+          "t": 3,
+          "pct": 36
+        },
+        {
+          "t": 4,
+          "pct": 32
+        },
+        {
+          "t": 5,
+          "pct": 29
+        },
+        {
+          "t": 6,
+          "pct": 26
+        },
+        {
+          "t": 8,
+          "pct": 22
+        },
+        {
+          "t": 10,
+          "pct": 19
+        },
+        {
+          "t": 12,
+          "pct": 16
+        },
+        {
+          "t": 15,
+          "pct": 13
+        }
+      ],
+      "diagnosis": {
+        "options": [
+          "Weak hook",
+          "The page after the click doesn't match the ad",
+          "Creative fatigue",
+          "Weak hold / pacing"
+        ],
+        "answer": 1
+      },
+      "fix": {
+        "options": [
+          "Make the landing page match the ad's promise and offer",
+          "Write a new hook",
+          "Cut the video shorter",
+          "Raise the budget"
+        ],
+        "answer": 0
+      },
+      "explain": "The ad does its job: 2.4% of viewers click. The loss happens after the click: 960 clicks gave only 4 purchases, so CPA is five times the target. TikTok's metrics guide says that many clicks with few conversions can mean people click through but don't find what they expect on the page.",
+      "sources": [
+        {
+          "label": "TikTok Ads Manager: About reporting metrics",
+          "url": "https://ads.tiktok.com/help/article/all-metrics?lang=en"
+        }
+      ],
+      "concepts": [
+        "04-hooks-metrics/cpa",
+        "04-hooks-metrics/ctr"
+      ]
+    },
+    {
+      "id": "fatigue",
+      "title": "Serum ad, week 4",
+      "platform": "TikTok",
+      "numbers": [
+        [
+          "Frequency (wk 1 → 4)",
+          "1.3 → 2.4 → 3.8 → 5.1"
+        ],
+        [
+          "CTR (wk 1 → 4)",
+          "1.8% → 1.5% → 1.0% → 0.6%"
+        ],
+        [
+          "CPA (wk 1 → 4)",
+          "$22 → $26 → $38 → $55"
+        ],
+        [
+          "Creative",
+          "unchanged for 4 weeks"
+        ]
+      ],
+      "curve": [
+        {
+          "t": 0,
+          "pct": 100
+        },
+        {
+          "t": 1,
+          "pct": 58
+        },
+        {
+          "t": 2,
+          "pct": 36
+        },
+        {
+          "t": 3,
+          "pct": 31
+        },
+        {
+          "t": 4,
+          "pct": 27
+        },
+        {
+          "t": 5,
+          "pct": 24
+        },
+        {
+          "t": 6,
+          "pct": 21
+        },
+        {
+          "t": 8,
+          "pct": 18
+        },
+        {
+          "t": 10,
+          "pct": 15
+        },
+        {
+          "t": 12,
+          "pct": 13
+        },
+        {
+          "t": 15,
+          "pct": 10
+        }
+      ],
+      "diagnosis": {
+        "options": [
+          "Weak hook",
+          "Landing page problem",
+          "Creative fatigue",
+          "Weak hold / pacing"
+        ],
+        "answer": 2
+      },
+      "fix": {
+        "options": [
+          "Refresh the creative with new hooks and assets",
+          "Rewrite the landing page",
+          "Cut the middle of the video",
+          "Lower the price"
+        ],
+        "answer": 0
+      },
+      "explain": "The same people have now seen the ad five times on average, and results fall week after week. TikTok recommends refreshing your creatives when delivery results show a consistently declining trend, to combat creative fatigue. Its Creative Codes add: keep monitoring, so you don't swap creatives out too early.",
+      "sources": [
+        {
+          "label": "TikTok: Creative best practices",
+          "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+        },
+        {
+          "label": "TikTok: Creative Codes (PDF)",
+          "url": "https://ads.tiktok.com/business/library/Creative_Codes_ENG.pdf"
+        }
+      ],
+      "concepts": [
+        "04-hooks-metrics/frequency",
+        "04-hooks-metrics/ctr"
+      ]
+    },
+    {
+      "id": "scale",
+      "title": "Serum ad, comment-reply hook",
+      "platform": "Meta",
+      "numbers": [
+        [
+          "Hook rate",
+          "33%"
+        ],
+        [
+          "Hold rate",
+          "41% (account median 30%)"
+        ],
+        [
+          "CTR",
+          "1.6%"
+        ],
+        [
+          "CPA",
+          "$18"
+        ],
+        [
+          "Target CPA",
+          "$30"
+        ],
+        [
+          "Frequency",
+          "1.4"
+        ]
+      ],
+      "curve": [
+        {
+          "t": 0,
+          "pct": 100
+        },
+        {
+          "t": 1,
+          "pct": 62
+        },
+        {
+          "t": 2,
+          "pct": 43
+        },
+        {
+          "t": 3,
+          "pct": 33
+        },
+        {
+          "t": 4,
+          "pct": 31.3
+        },
+        {
+          "t": 5,
+          "pct": 29.7
+        },
+        {
+          "t": 6,
+          "pct": 28.2
+        },
+        {
+          "t": 7,
+          "pct": 26.7
+        },
+        {
+          "t": 8,
+          "pct": 25.4
+        },
+        {
+          "t": 9,
+          "pct": 24.1
+        },
+        {
+          "t": 10,
+          "pct": 22.8
+        },
+        {
+          "t": 11,
+          "pct": 21.7
+        },
+        {
+          "t": 12,
+          "pct": 20.6
+        },
+        {
+          "t": 13,
+          "pct": 19.5
+        },
+        {
+          "t": 14,
+          "pct": 18.5
+        },
+        {
+          "t": 15,
+          "pct": 17.6
+        },
+        {
+          "t": 16,
+          "pct": 16.7
+        },
+        {
+          "t": 17,
+          "pct": 15.8
+        },
+        {
+          "t": 18,
+          "pct": 15.0
+        },
+        {
+          "t": 19,
+          "pct": 14.2
+        },
+        {
+          "t": 20,
+          "pct": 13.5
+        }
+      ],
+      "diagnosis": {
+        "options": [
+          "Nothing is broken: it's a winner",
+          "Weak hook",
+          "Creative fatigue",
+          "Weak offer or CTA"
+        ],
+        "answer": 0
+      },
+      "fix": {
+        "options": [
+          "Scale the spend and test CTAs",
+          "Pause it",
+          "Rewrite the opening",
+          "Refresh the creative"
+        ],
+        "answer": 0
+      },
+      "explain": "Hook above 30%, hold above the account median, CPA well under target, and low frequency. Billo's summary rule: hit around a 30% hook rate and a hold rate above your account median, then scale spend and test CTAs.",
+      "sources": [
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        }
+      ],
+      "concepts": [
+        "04-hooks-metrics/hook-rate",
+        "04-hooks-metrics/hold-rate",
+        "04-hooks-metrics/cpa"
+      ]
+    },
+    {
+      "id": "late-product",
+      "title": "Serum ad, story intro",
+      "platform": "TikTok",
+      "numbers": [
+        [
+          "Hook rate (2-s views)",
+          "27%"
+        ],
+        [
+          "Product first shown at",
+          "9 s"
+        ],
+        [
+          "Still watching at 9 s",
+          "6%"
+        ],
+        [
+          "CTR",
+          "0.3%"
+        ]
+      ],
+      "curve": [
+        {
+          "t": 0,
+          "pct": 100
+        },
+        {
+          "t": 1,
+          "pct": 48
+        },
+        {
+          "t": 2,
+          "pct": 27
+        },
+        {
+          "t": 3,
+          "pct": 22
+        },
+        {
+          "t": 4,
+          "pct": 18
+        },
+        {
+          "t": 5,
+          "pct": 14.5
+        },
+        {
+          "t": 6,
+          "pct": 11.5
+        },
+        {
+          "t": 7,
+          "pct": 9
+        },
+        {
+          "t": 8,
+          "pct": 7.4
+        },
+        {
+          "t": 9,
+          "pct": 6
+        },
+        {
+          "t": 10,
+          "pct": 5.2
+        },
+        {
+          "t": 12,
+          "pct": 4.3
+        },
+        {
+          "t": 15,
+          "pct": 3.4
+        }
+      ],
+      "marker": {
+        "t": 9,
+        "label": "Product first shown"
+      },
+      "diagnosis": {
+        "options": [
+          "The product and message come too late",
+          "Creative fatigue",
+          "Landing page problem",
+          "Wrong platform"
+        ],
+        "answer": 0
+      },
+      "fix": {
+        "options": [
+          "Show the product and its benefit in the first 3 seconds",
+          "Add a longer story intro",
+          "Lower the bid",
+          "Remove the captions"
+        ],
+        "answer": 0
+      },
+      "explain": "By the time the product appears, 94% of the audience has left. TikTok advises introducing your content proposition in the first 3 seconds. Billo cites TikTok's analysis that over 63% of the highest-CTR videos highlight the key message or product within the first 3 seconds.",
+      "sources": [
+        {
+          "label": "TikTok: Creative best practices",
+          "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+        },
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        }
+      ],
+      "concepts": [
+        "04-hooks-metrics/demo-first",
+        "04-hooks-metrics/retention-curve",
+        "04-hooks-metrics/first-frame"
+      ]
+    },
+    {
+      "id": "platform-compare",
+      "title": "Same video on two platforms",
+      "platform": "Meta + TikTok",
+      "numbers": [
+        [
+          "Meta hook rate (3-s plays ÷ impr.)",
+          "24%"
+        ],
+        [
+          "TikTok hook rate (2-s views ÷ impr.)",
+          "37%"
+        ],
+        [
+          "Team's plan",
+          "move all budget to TikTok because the hook is better there"
+        ]
+      ],
+      "curve": [
+        {
+          "t": 0,
+          "pct": 100
+        },
+        {
+          "t": 1,
+          "pct": 52
+        },
+        {
+          "t": 2,
+          "pct": 37
+        },
+        {
+          "t": 3,
+          "pct": 24
+        },
+        {
+          "t": 4,
+          "pct": 20
+        },
+        {
+          "t": 5,
+          "pct": 17
+        },
+        {
+          "t": 6,
+          "pct": 15
+        },
+        {
+          "t": 8,
+          "pct": 12
+        },
+        {
+          "t": 10,
+          "pct": 10
+        },
+        {
+          "t": 12,
+          "pct": 8.5
+        },
+        {
+          "t": 15,
+          "pct": 7
+        }
+      ],
+      "marker": {
+        "t": 2,
+        "label": "TikTok counts here"
+      },
+      "diagnosis": {
+        "options": [
+          "The numbers aren't comparable: different view thresholds",
+          "The Meta hook is weak",
+          "Creative fatigue on Meta",
+          "Weak offer"
+        ],
+        "answer": 0
+      },
+      "fix": {
+        "options": [
+          "Compare each against its own account median, and compare platforms on CPA or ROAS",
+          "Move all budget to TikTok",
+          "Rewrite the hook for Meta",
+          "Refresh the creative"
+        ],
+        "answer": 0
+      },
+      "explain": "Meta counts a view at 3 seconds and TikTok at 2 seconds, so TikTok hook rates run higher for the same video; this chart shows how one curve gives both numbers. Billo says the two are not directly comparable, and that TikTok ads should be compared against their own account median. To pick a platform, compare business results (CPA, ROAS).",
+      "sources": [
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        }
+      ],
+      "concepts": [
+        "04-hooks-metrics/hook-rate",
+        "04-hooks-metrics/three-second-view",
+        "04-hooks-metrics/roas"
+      ]
+    }
+  ]
+}

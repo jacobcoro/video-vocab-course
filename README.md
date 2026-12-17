@@ -31,6 +31,8 @@ Pushing to `main` deploys to GitHub Pages (`.github/workflows/pages.yml`).
 ## Content
 
 - `content/modules/NN-name.json` — one file per module. Each card has `id`, `term`, `category`, `definition`, `use_when`, `prompt_phrase` and `media` (`{type: "image" | "video", src, alt, poster?, sound?}`; `sound: true` adds a tap-for-sound button), so later modules can use video clips. The module's `drill` names the drill type and optional `questions` sets the question text per category.
+- Module 4 adds `media: {type: "text", text, alt}` for written scenarios, `sources: [{label, url}]` on every card (shown in the lesson and after each answer) and `example: {label, href}` linking a hook to a drill ad's first 3 seconds.
+- `content/drills/*.json` — drills. Default kind: reverse-engineer a real ad shot by shot. `kind: "diagnose"`: each case has an ad's numbers, a retention curve (`curve: [{t, pct}]`, drawn as an SVG chart with a data table), a diagnosis and a fix (4 options each, `answer` index), an explanation with `sources`, and `concepts` (card keys pushed to the review queue when missed). All diagnose numbers are illustrative.
 - `public/images/<module>/` — WebP example images and video posters; `public/videos/<module>/` — short muted MP4 clips. All generated with Higgsfield.
 - `content/generation-log.jsonl` — every generation (job id, model, credits, used or rejected and why).
 - `content/llm-cost-log.jsonl` — every OpenRouter call made at build time (model, tokens, USD cost). The site itself calls no LLM.

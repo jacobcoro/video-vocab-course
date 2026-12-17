@@ -42,6 +42,7 @@ async function push(user: User, onMerged: () => void) {
 }
 
 async function start(user: User, onMerged: () => void) {
+  localStorage.setItem('video-vocab:signed-in', '1')
   set({ user })
   await push(user, onMerged)
   stopListening?.()

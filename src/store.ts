@@ -11,18 +11,20 @@ type Progress = {
   /** New cards introduced per local date and module, e.g. {"2026-12-17|01-shots": 10}. */
   newByDay: Record<string, number>
   reviews: number
+  /** Best drill score per drill item, e.g. {"03-reverse-engineer/ad-id": {score: 9, total: 18, date: "2026-12-17"}}. */
+  drills: Record<string, { score: number; total: number; date: string }>
 }
 
 const scheduler = fsrs()
 
-const empty = (): Progress => ({ version: 1, cards: {}, newByDay: {}, reviews: 0 })
+const empty = (): Progress => ({ version: 1, cards: {}, newByDay: {}, reviews: 0, drills: {} })
 
 function revive(raw: unknown): Progress {
   const p = raw as Progress
   if (!p || p.version !== 1 || typeof p.cards !== 'object') throw new Error('Not a progress file')
   const cards: Record<string, FsrsCard> = {}
   for (const [k, c] of Object.entries(p.cards)) cards[k] = TypeConvert.card(c)
-  return { version: 1, cards, newByDay: p.newByDay ?? {}, reviews: p.reviews ?? 0 }
+  return { version: 1, cards, newByDay: p.newByDay ?? {}, reviews: p.reviews ?? 0, drills: p.drills ?? {} }
 }
 
 function load(): Progress {
@@ -70,6 +72,23 @@ export function grade(key: string, rating: Grade): Date {
   save()
   return next.due
 }
+
+/** Put cards into the study queue as due now (used for terms missed in a drill). New cards are not counted against the daily new-card cap. */
+export function pushDue(keys: string[]) {
+  const now = new Date()
+  for (const k of keys) {
+    const c = state.cards[k]
+    state.cards[k] = c ? { ...c, due: now } : createEmptyCard(now)
+  }
+  save()
+}
+
+export function recordDrill(key: string, score: number, total: number) {
+  const prev = state.drills[key]
+  if (!prev || score / total >= prev.score / prev.total) state.drills[key] = { score, total, date: today() }
+  save()
+}
+export const drillResult = (key: string) => state.drills[key]
 
 export { Rating }
 

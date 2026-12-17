@@ -1,0 +1,688 @@
+{
+  "id": "04-hooks-metrics",
+  "number": 4,
+  "title": "Hooks, retention and metrics",
+  "summary": "Marketing judgment: name the hook, read the numbers, and know the craft that keeps people watching. Every definition links to its source.",
+  "drill": "diagnose-metrics",
+  "categories": [
+    "hook type",
+    "metric",
+    "retention craft"
+  ],
+  "questions": {
+    "hook type": "Which hook type is this opening?",
+    "metric": "Which metric is this?",
+    "retention craft": "Which retention technique is this?"
+  },
+  "phrase_label": "Template or formula",
+  "lesson": [
+    "A hook is the first 1 to 3 seconds: the first frame plus the opening line. TikTok says to introduce your content proposition in the first 3 seconds and prioritise the hook in the first 6. The example frames are staged with the same actor; all text on them was added with code, inside an approximate TikTok safe zone.",
+    "Metrics tell you which part of the ad failed. Hook rate judges the opening, hold rate the body, CTR the offer and CTA, CPA and ROAS the business result, and frequency how often the same people saw it. Numbers marked 'illustrative' are made up to show the arithmetic; the others are quoted from the source on the card.",
+    "Retention craft is what keeps people watching after the hook: a strong first frame, text inside the safe zone, captions for mute viewers, sound for sound-on viewers, pacing, a payoff that keeps the hook's promise, a clear CTA and sometimes a loop.",
+    "Hook rates on Meta (3-second plays) and TikTok (2-second views) use different thresholds, so do not compare them directly. Compare each against its own account average."
+  ],
+  "cards": [
+    {
+      "id": "question-hook",
+      "term": "Question hook",
+      "category": "hook type",
+      "definition": "Opens with a question the viewer wants answered, usually about their own problem.",
+      "use_when": "Pull in people who already have the problem; the answer is the rest of the ad.",
+      "prompt_phrase": "Why is your ___ still ___ after ___?",
+      "media": {
+        "type": "image",
+        "src": "images/04-hooks-metrics/question-hook.webp",
+        "alt": "She asks the camera a question; text: Why is your skin still dry after moisturizer?"
+      },
+      "sources": [
+        {
+          "label": "Motion: The best performing 24 ad hooks for Meta in 2025",
+          "url": "https://motionapp.com/library/talk/the-best-performing-24-ad-hooks-for-meta-in-2025/"
+        },
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        }
+      ]
+    },
+    {
+      "id": "bold-claim",
+      "term": "Bold claim",
+      "category": "hook type",
+      "definition": "Opens with a strong, confident statement that the rest of the ad has to back up.",
+      "use_when": "Grab attention when you have proof for the claim; never claim what you cannot show.",
+      "prompt_phrase": "The only ___ I'll ever buy again.",
+      "media": {
+        "type": "image",
+        "src": "images/04-hooks-metrics/bold-claim.webp",
+        "alt": "She points at the bottle; text: The only serum I'll ever buy again."
+      },
+      "sources": [
+        {
+          "label": "Motion: The best performing 24 ad hooks for Meta in 2025",
+          "url": "https://motionapp.com/library/talk/the-best-performing-24-ad-hooks-for-meta-in-2025/"
+        }
+      ]
+    },
+    {
+      "id": "problem-callout",
+      "term": "Problem callout",
+      "category": "hook type",
+      "definition": "Names the viewer's pain point in the first line so the right people feel seen.",
+      "use_when": "Filter the audience fast: people with that problem stay, others scroll on.",
+      "prompt_phrase": "___ by 3 pm? This is for you.",
+      "media": {
+        "type": "image",
+        "src": "images/04-hooks-metrics/problem-callout.webp",
+        "alt": "She touches a dry patch on her cheek; text: Dry patches by 3 pm? This is for you."
+      },
+      "sources": [
+        {
+          "label": "Motion: Top-performing Facebook ad hooks for 2024",
+          "url": "https://motionapp.com/blog/best-facebook-ad-hooks-2024"
+        },
+        {
+          "label": "Motion: The best performing 24 ad hooks for Meta in 2025",
+          "url": "https://motionapp.com/library/talk/the-best-performing-24-ad-hooks-for-meta-in-2025/"
+        }
+      ]
+    },
+    {
+      "id": "result-first",
+      "term": "Result first / before-after",
+      "category": "hook type",
+      "definition": "Shows the end result (often a before and after) in the first second, then explains how.",
+      "use_when": "Lead with the payoff when the result is visual and real. This example is staged.",
+      "prompt_phrase": "This to THIS in ___ days",
+      "media": {
+        "type": "image",
+        "src": "images/04-hooks-metrics/result-first.webp",
+        "alt": "Split frame: Day 1 tired skin, Day 14 glowing skin; text: This to THIS in 14 days"
+      },
+      "sources": [
+        {
+          "label": "Motion: The best performing 24 ad hooks for Meta in 2025",
+          "url": "https://motionapp.com/library/talk/the-best-performing-24-ad-hooks-for-meta-in-2025/"
+        },
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        }
+      ]
+    },
+    {
+      "id": "pov-hook",
+      "term": "POV hook",
+      "category": "hook type",
+      "definition": "Starts with 'POV:' text that puts the viewer inside a relatable moment, often filmed first-person.",
+      "use_when": "Make the viewer imagine it is happening to them.",
+      "prompt_phrase": "POV: you finally found a ___ that ___",
+      "media": {
+        "type": "image",
+        "src": "images/04-hooks-metrics/pov-hook.webp",
+        "alt": "First-person view of hands holding the bottle; text: POV: you finally found a serum that doesn't sting"
+      },
+      "sources": [
+        {
+          "label": "Motion: The best performing 24 ad hooks for Meta in 2025",
+          "url": "https://motionapp.com/library/talk/the-best-performing-24-ad-hooks-for-meta-in-2025/"
+        }
+      ],
+      "example": {
+        "label": "Real ad: Stanley 1913, 0:00–0:03 (first-person shot with a 'When I'm outside…' line)",
+        "href": "#/drill/reverse-engineer/stanley-flowstate"
+      }
+    },
+    {
+      "id": "negative-hook",
+      "term": "Negative hook",
+      "category": "hook type",
+      "definition": "Opens with something negative or contrarian, like 'Don't buy this' or 'Stop doing X', then flips it.",
+      "use_when": "Surprise viewers who expect an ad to praise the product.",
+      "prompt_phrase": "Don't buy this ___ (unless ___)",
+      "media": {
+        "type": "image",
+        "src": "images/04-hooks-metrics/negative-hook.webp",
+        "alt": "She holds up a stop hand; text: Don't buy this serum."
+      },
+      "sources": [
+        {
+          "label": "Motion: Top-performing Facebook ad hooks for 2024",
+          "url": "https://motionapp.com/blog/best-facebook-ad-hooks-2024"
+        }
+      ]
+    },
+    {
+      "id": "social-proof-hook",
+      "term": "Social proof hook",
+      "category": "hook type",
+      "definition": "Opens with other people's words: a comment reply, a review or a common question.",
+      "use_when": "Show that real customers care; Motion recommends it for retargeting.",
+      "prompt_phrase": "Reply to @___'s comment: does this actually work??",
+      "media": {
+        "type": "image",
+        "src": "images/04-hooks-metrics/social-proof-hook.webp",
+        "alt": "She talks to camera next to a comment sticker: does this actually work??"
+      },
+      "sources": [
+        {
+          "label": "Motion: Top-performing Facebook ad hooks for 2024",
+          "url": "https://motionapp.com/blog/best-facebook-ad-hooks-2024"
+        },
+        {
+          "label": "Motion: The best performing 24 ad hooks for Meta in 2025",
+          "url": "https://motionapp.com/library/talk/the-best-performing-24-ad-hooks-for-meta-in-2025/"
+        }
+      ]
+    },
+    {
+      "id": "demo-first",
+      "term": "Demo first",
+      "category": "hook type",
+      "definition": "Shows the product working in the first seconds, before any talking.",
+      "use_when": "Land the product and its key benefit inside the first 3 seconds.",
+      "prompt_phrase": "One drop. Watch.",
+      "media": {
+        "type": "image",
+        "src": "images/04-hooks-metrics/demo-first.webp",
+        "alt": "Macro of a serum drop falling onto the back of a hand; text: One drop. Watch."
+      },
+      "sources": [
+        {
+          "label": "TikTok: Creative best practices",
+          "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+        },
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        },
+        {
+          "label": "Motion: Top-performing Facebook ad hooks for 2024",
+          "url": "https://motionapp.com/blog/best-facebook-ad-hooks-2024"
+        }
+      ],
+      "example": {
+        "label": "Real ad: Glossier, 0:00–0:03 (the product box in hand from the first frame)",
+        "href": "#/drill/reverse-engineer/glossier-summer"
+      }
+    },
+    {
+      "id": "pattern-interrupt",
+      "term": "Pattern interrupt",
+      "category": "hook type",
+      "definition": "An unexpected visual or edit in the first second (smash cut, sudden zoom, prop reveal, stop motion) that breaks scrolling autopilot.",
+      "use_when": "Stop the thumb when the topic alone is not surprising.",
+      "prompt_phrase": "unexpected prop shoved at the lens, ultra-wide",
+      "media": {
+        "type": "image",
+        "src": "images/04-hooks-metrics/pattern-interrupt.webp",
+        "alt": "She thrusts the bottle at an ultra-wide lens; text: wait—"
+      },
+      "sources": [
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        },
+        {
+          "label": "Motion: The best performing 24 ad hooks for Meta in 2025",
+          "url": "https://motionapp.com/library/talk/the-best-performing-24-ad-hooks-for-meta-in-2025/"
+        }
+      ],
+      "example": {
+        "label": "Real ad: Dyson, 0:00–0:03 (the vacuum builds itself in stop motion)",
+        "href": "#/drill/reverse-engineer/dyson-every-room"
+      }
+    },
+    {
+      "id": "curiosity-gap",
+      "term": "Curiosity gap / open loop",
+      "category": "hook type",
+      "definition": "Opens a question or secret but holds back the answer, so the viewer stays to close the loop.",
+      "use_when": "Raise watch time; then pay it off, or viewers feel tricked.",
+      "prompt_phrase": "I wasn't going to share this…",
+      "media": {
+        "type": "image",
+        "src": "images/04-hooks-metrics/curiosity-gap.webp",
+        "alt": "She whispers behind her hand; text: I wasn't going to share this…"
+      },
+      "sources": [
+        {
+          "label": "Motion: The best performing 24 ad hooks for Meta in 2025",
+          "url": "https://motionapp.com/library/talk/the-best-performing-24-ad-hooks-for-meta-in-2025/"
+        },
+        {
+          "label": "Motion: Top-performing Facebook ad hooks for 2024",
+          "url": "https://motionapp.com/blog/best-facebook-ad-hooks-2024"
+        },
+        {
+          "label": "TikTok: Creative Codes (PDF)",
+          "url": "https://ads.tiktok.com/business/library/Creative_Codes_ENG.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hook-rate",
+      "term": "Hook rate (thumbstop rate)",
+      "category": "metric",
+      "definition": "Share of impressions where the video plays past the first few seconds. Meta: 3-second video plays ÷ impressions. TikTok: 2-second video views ÷ impressions.",
+      "use_when": "Judge the opening. Billo's H1 2026 Meta average was 25.44% (88,329 sales ads); TikTok rates run higher and are not comparable.",
+      "prompt_phrase": "hook rate = 3-sec plays ÷ impressions",
+      "media": {
+        "type": "text",
+        "text": "10,000 impressions. 2,600 people watched at least 3 seconds. 2,600 ÷ 10,000 = 26%. Which metric is 26%?",
+        "alt": "10,000 impressions. 2,600 people watched at least 3 seconds. 2,600 ÷ 10,000 = 26%. Which metric is 26%?"
+      },
+      "sources": [
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        }
+      ]
+    },
+    {
+      "id": "hold-rate",
+      "term": "Hold rate",
+      "category": "metric",
+      "definition": "Share of hooked viewers who keep watching. Meta: ThruPlays ÷ 3-second video plays. TikTok: 6-second views ÷ 2-second views.",
+      "use_when": "Judge the body after the hook. Billo calls high hook with hold under 25% a pacing problem.",
+      "prompt_phrase": "hold rate = ThruPlays ÷ 3-sec plays",
+      "media": {
+        "type": "text",
+        "text": "Same ad: 2,600 three-second plays, 650 ThruPlays (played to the end or 15 seconds). 650 ÷ 2,600 = 25%. Which metric is 25%?",
+        "alt": "Same ad: 2,600 three-second plays, 650 ThruPlays (played to the end or 15 seconds). 650 ÷ 2,600 = 25%. Which metric is 25%?"
+      },
+      "sources": [
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        }
+      ]
+    },
+    {
+      "id": "three-second-view",
+      "term": "3-second view",
+      "category": "metric",
+      "definition": "A view counted when the video plays at least 3 seconds (Meta's 3-second video plays). TikTok's nearest counts are 2-second and 6-second video views.",
+      "use_when": "It is the top of the hook-rate formula, so check which threshold a report uses.",
+      "prompt_phrase": "3-second video plays",
+      "media": {
+        "type": "text",
+        "text": "Meta counts one of these each time your video plays for at least 3 seconds. What is it called?",
+        "alt": "Meta counts one of these each time your video plays for at least 3 seconds. What is it called?"
+      },
+      "sources": [
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        },
+        {
+          "label": "TikTok Ads Manager: Video play metrics",
+          "url": "https://ads.tiktok.com/help/article/video-play?lang=en"
+        }
+      ]
+    },
+    {
+      "id": "avg-watch-time",
+      "term": "Average watch time",
+      "category": "metric",
+      "definition": "Average time the video was played per view. TikTok calls it 'Average play time per video view' and includes replay time.",
+      "use_when": "Compare videos of similar length; a loop can push it past the video's length.",
+      "prompt_phrase": "average play time per video view",
+      "media": {
+        "type": "text",
+        "text": "Illustrative numbers: three views lasted 2 s, 5 s and 11 s. (2 + 5 + 11) ÷ 3 = 6 s. Which metric is 6 s?",
+        "alt": "Illustrative numbers: three views lasted 2 s, 5 s and 11 s. (2 + 5 + 11) ÷ 3 = 6 s. Which metric is 6 s?"
+      },
+      "sources": [
+        {
+          "label": "TikTok Ads Manager: Video play metrics",
+          "url": "https://ads.tiktok.com/help/article/video-play?lang=en"
+        }
+      ]
+    },
+    {
+      "id": "completion-rate",
+      "term": "Completion rate",
+      "category": "metric",
+      "definition": "Share of video views that played to the end. TikTok reports the count as 'Video views at 100%'; divide it by video views to get the rate.",
+      "use_when": "Check whether people reach the CTA at the end.",
+      "prompt_phrase": "completion rate = views at 100% ÷ video views",
+      "media": {
+        "type": "text",
+        "text": "Illustrative numbers: 8,000 video views, 1,200 of them played 100% of the video. 1,200 ÷ 8,000 = 15%. Which metric is 15%?",
+        "alt": "Illustrative numbers: 8,000 video views, 1,200 of them played 100% of the video. 1,200 ÷ 8,000 = 15%. Which metric is 15%?"
+      },
+      "sources": [
+        {
+          "label": "TikTok Ads Manager: Video play metrics",
+          "url": "https://ads.tiktok.com/help/article/video-play?lang=en"
+        }
+      ]
+    },
+    {
+      "id": "retention-curve",
+      "term": "Retention curve",
+      "category": "metric",
+      "definition": "A chart of the share of viewers still watching at each point in the video. Ad platforms give points on it, such as views at 25%, 50%, 75% and 100%.",
+      "use_when": "Find the exact second people leave, then fix that moment.",
+      "prompt_phrase": "drop-off at 25 / 50 / 75 / 100%",
+      "media": {
+        "type": "text",
+        "text": "A line starts at 100% at 0 s, falls steeply in the first 2 seconds, then flattens and slowly slopes down to the end. What is this chart?",
+        "alt": "A line starts at 100% at 0 s, falls steeply in the first 2 seconds, then flattens and slowly slopes down to the end. What is this chart?"
+      },
+      "sources": [
+        {
+          "label": "TikTok Ads Manager: Video play metrics",
+          "url": "https://ads.tiktok.com/help/article/video-play?lang=en"
+        },
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        }
+      ]
+    },
+    {
+      "id": "ctr",
+      "term": "CTR (click-through rate)",
+      "category": "metric",
+      "definition": "Clicks divided by impressions: how often people who see the ad click it.",
+      "use_when": "Judge whether the ad makes people want to act. A strong hook does not guarantee it.",
+      "prompt_phrase": "CTR = clicks ÷ impressions",
+      "media": {
+        "type": "text",
+        "text": "5 clicks from 100 impressions = 5%. Which metric is 5%? (Google's own example.)",
+        "alt": "5 clicks from 100 impressions = 5%. Which metric is 5%? (Google's own example.)"
+      },
+      "sources": [
+        {
+          "label": "Google Ads Help: Clickthrough rate (CTR)",
+          "url": "https://support.google.com/google-ads/answer/2615875"
+        },
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        }
+      ]
+    },
+    {
+      "id": "cpm",
+      "term": "CPM (cost per 1,000 impressions)",
+      "category": "metric",
+      "definition": "Total spend divided by impressions, times 1,000: what 1,000 ad views cost.",
+      "use_when": "Compare the cost of reach across campaigns and platforms.",
+      "prompt_phrase": "CPM = spend ÷ impressions × 1,000",
+      "media": {
+        "type": "text",
+        "text": "£50 spent, 10,000 impressions. £50 ÷ 10,000 × 1,000 = £5. Which metric is £5? (Meta's own example.)",
+        "alt": "£50 spent, 10,000 impressions. £50 ÷ 10,000 × 1,000 = £5. Which metric is £5? (Meta's own example.)"
+      },
+      "sources": [
+        {
+          "label": "Meta Business Help: Cost per 1,000 impressions",
+          "url": "https://www.facebook.com/business/help/389270858241293"
+        }
+      ]
+    },
+    {
+      "id": "cpc",
+      "term": "CPC (cost per click)",
+      "category": "metric",
+      "definition": "Total cost of clicks divided by the number of clicks: the average price of one click.",
+      "use_when": "Compare how cheaply different ads buy traffic.",
+      "prompt_phrase": "avg. CPC = cost ÷ clicks",
+      "media": {
+        "type": "text",
+        "text": "Illustrative numbers: $200 spent, 400 clicks. $200 ÷ 400 = $0.50. Which metric is $0.50?",
+        "alt": "Illustrative numbers: $200 spent, 400 clicks. $200 ÷ 400 = $0.50. Which metric is $0.50?"
+      },
+      "sources": [
+        {
+          "label": "Google Ads Help: Average cost-per-click",
+          "url": "https://support.google.com/google-ads/answer/14074"
+        }
+      ]
+    },
+    {
+      "id": "cpa",
+      "term": "CPA (cost per action)",
+      "category": "metric",
+      "definition": "Marketing cost divided by the number of actions, such as purchases or sign-ups.",
+      "use_when": "Judge the cost of a result you actually want, not just views or clicks.",
+      "prompt_phrase": "CPA = cost ÷ actions",
+      "media": {
+        "type": "text",
+        "text": "Illustrative numbers: $600 spent, 20 purchases. $600 ÷ 20 = $30. Which metric is $30?",
+        "alt": "Illustrative numbers: $600 spent, 20 purchases. $600 ÷ 20 = $30. Which metric is $30?"
+      },
+      "sources": [
+        {
+          "label": "Google Ads Help: Cost per action",
+          "url": "https://support.google.com/google-ads/answer/13278730"
+        }
+      ]
+    },
+    {
+      "id": "roas",
+      "term": "ROAS (return on ad spend)",
+      "category": "metric",
+      "definition": "Purchase value divided by amount spent: how many dollars of sales each ad dollar returned.",
+      "use_when": "Judge profitability of spend; compare it with your margin.",
+      "prompt_phrase": "ROAS = purchase value ÷ spend",
+      "media": {
+        "type": "text",
+        "text": "Illustrative numbers: $500 spent, $1,500 of attributed purchases. $1,500 ÷ $500 = 3.0. Which metric is 3.0?",
+        "alt": "Illustrative numbers: $500 spent, $1,500 of attributed purchases. $1,500 ÷ $500 = 3.0. Which metric is 3.0?"
+      },
+      "sources": [
+        {
+          "label": "Meta Business Help: Purchase ROAS",
+          "url": "https://www.facebook.com/business/help/274294333328345"
+        }
+      ]
+    },
+    {
+      "id": "frequency",
+      "term": "Frequency",
+      "category": "metric",
+      "definition": "The average number of times each person saw your ad (impressions ÷ unique people reached).",
+      "use_when": "Watch for fatigue: a rising frequency with falling CTR means people have seen it too often.",
+      "prompt_phrase": "frequency = impressions ÷ reach",
+      "media": {
+        "type": "text",
+        "text": "Illustrative numbers: 30,000 impressions reached 10,000 people. 30,000 ÷ 10,000 = 3.0. Which metric is 3.0?",
+        "alt": "Illustrative numbers: 30,000 impressions reached 10,000 people. 30,000 ÷ 10,000 = 3.0. Which metric is 3.0?"
+      },
+      "sources": [
+        {
+          "label": "TikTok Ads Manager: Glossary",
+          "url": "https://ads.tiktok.com/resources/help/article/tiktok-ads-manager-glossary-terms?lang=en"
+        },
+        {
+          "label": "TikTok: Creative best practices",
+          "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+        }
+      ]
+    },
+    {
+      "id": "first-frame",
+      "term": "First frame",
+      "category": "retention craft",
+      "definition": "The very first image of the video, seen before anything moves. It decides the scroll.",
+      "use_when": "Put the promise on the first frame and in text so it works on mute; test it on its own.",
+      "prompt_phrase": "first frame shows the promise, readable on mute",
+      "media": {
+        "type": "image",
+        "src": "images/04-hooks-metrics/craft-first-frame.webp",
+        "alt": "Frame 1 at 0:00 of the question hook"
+      },
+      "sources": [
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        }
+      ]
+    },
+    {
+      "id": "safe-zones",
+      "term": "Safe zones",
+      "category": "retention craft",
+      "definition": "The part of the screen not covered by the app's buttons, caption and sound bar. Keep faces and text inside it.",
+      "use_when": "Check every text and product shot against the platform's template; the exact zone shrinks with longer captions. The overlay here is approximate.",
+      "prompt_phrase": "keep text inside the TikTok UI safe zone",
+      "media": {
+        "type": "image",
+        "src": "images/04-hooks-metrics/craft-safe-zones.webp",
+        "alt": "The frame with the right column, bottom caption area and top shaded red; a white box marks the safe zone"
+      },
+      "sources": [
+        {
+          "label": "TikTok: Creative best practices",
+          "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+        },
+        {
+          "label": "TikTok: Creative Codes (PDF)",
+          "url": "https://ads.tiktok.com/business/library/Creative_Codes_ENG.pdf"
+        }
+      ]
+    },
+    {
+      "id": "captions",
+      "term": "Captions / text on screen",
+      "category": "retention craft",
+      "definition": "Words burned into the video: subtitles of what is said, or text overlays that add context.",
+      "use_when": "Make the ad work on mute. TikTok suggests 5–10 words per second when using text.",
+      "prompt_phrase": "burned-in captions, 5–10 words per second",
+      "media": {
+        "type": "image",
+        "src": "images/04-hooks-metrics/craft-captions.webp",
+        "alt": "She talks to camera with white subtitles in the middle of the frame"
+      },
+      "sources": [
+        {
+          "label": "TikTok: Creative best practices",
+          "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+        }
+      ]
+    },
+    {
+      "id": "sound-on",
+      "term": "Sound-on",
+      "category": "retention craft",
+      "definition": "Designing for viewers who hear the ad: voice, music and product sounds carry part of the message.",
+      "use_when": "On TikTok, plan the sound first. TikTok's research says 73% of sound-on users would 'stop and look' at a TikTok ad.",
+      "prompt_phrase": "voiceover + product sounds, designed sound-first",
+      "media": {
+        "type": "video",
+        "src": "videos/04-hooks-metrics/sound-on.mp4",
+        "poster": "images/04-hooks-metrics/sound-on-poster.webp",
+        "alt": "She talks about the serum to camera",
+        "sound": true
+      },
+      "sources": [
+        {
+          "label": "TikTok: Creative Codes (PDF)",
+          "url": "https://ads.tiktok.com/business/library/Creative_Codes_ENG.pdf"
+        },
+        {
+          "label": "TikTok: Creative best practices",
+          "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "term": "CTA (call to action)",
+      "category": "retention craft",
+      "definition": "The line or button that tells the viewer what to do next: shop, sign up, follow.",
+      "use_when": "End with one clear action. TikTok's proven structure is hook, selling points, clear CTA.",
+      "prompt_phrase": "clear CTA end card: 'Shop now'",
+      "media": {
+        "type": "image",
+        "src": "images/04-hooks-metrics/craft-cta.webp",
+        "alt": "Final frame with text Link below and a red Shop now button"
+      },
+      "sources": [
+        {
+          "label": "TikTok: Creative best practices",
+          "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+        },
+        {
+          "label": "TikTok: Creative Codes (PDF)",
+          "url": "https://ads.tiktok.com/business/library/Creative_Codes_ENG.pdf"
+        }
+      ]
+    },
+    {
+      "id": "pacing",
+      "term": "Pacing",
+      "category": "retention craft",
+      "definition": "How fast the video moves: shot length, cuts, text pops and music speed.",
+      "use_when": "Fix drop-off right after the hook by cutting slow scenes and adding changes after second 3.",
+      "prompt_phrase": "fast cuts every ~1 s, text pop-ups",
+      "media": {
+        "type": "video",
+        "src": "videos/03-light-composition-editing/montage.mp4",
+        "poster": "images/03-light-composition-editing/montage.webp",
+        "alt": "A fast montage of short shots"
+      },
+      "sources": [
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        },
+        {
+          "label": "TikTok: Creative Codes (PDF)",
+          "url": "https://ads.tiktok.com/business/library/Creative_Codes_ENG.pdf"
+        },
+        {
+          "label": "TikTok: Creative best practices",
+          "url": "https://ads.tiktok.com/help/article/creative-best-practices"
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "term": "Payoff",
+      "category": "retention craft",
+      "definition": "The moment the video delivers what the hook promised: the result, the answer, the reveal.",
+      "use_when": "Pay off every hook; the second beat must deliver what the first promised.",
+      "prompt_phrase": "deliver the reveal promised in the hook",
+      "media": {
+        "type": "image",
+        "src": "images/04-hooks-metrics/craft-payoff.webp",
+        "alt": "Glowing-skin close-up; text: Day 14. Told you."
+      },
+      "sources": [
+        {
+          "label": "Billo: Hook rate vs hold rate",
+          "url": "https://billo.app/blog/hook-rate/"
+        },
+        {
+          "label": "Motion: Top-performing Facebook ad hooks for 2024",
+          "url": "https://motionapp.com/blog/best-facebook-ad-hooks-2024"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "term": "Loop",
+      "category": "retention craft",
+      "definition": "An ending that flows straight back into the start, so a replay feels seamless. (Course definition.)",
+      "use_when": "Earn replays: TikTok's average play time per view includes replay time.",
+      "prompt_phrase": "last frame matches the first frame",
+      "media": {
+        "type": "video",
+        "src": "videos/04-hooks-metrics/loop.mp4",
+        "poster": "images/04-hooks-metrics/loop-poster.webp",
+        "alt": "A push-in that reverses back to its first frame and repeats"
+      },
+      "sources": [
+        {
+          "label": "TikTok Ads Manager: Video play metrics",
+          "url": "https://ads.tiktok.com/help/article/video-play?lang=en"
+        }
+      ]
+    }
+  ]
+}

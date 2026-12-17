@@ -2,8 +2,14 @@
 // Cards carry a `media` object so later modules can use video clips
 // ({type: "video"}) and scenario drills can add their own fields.
 
-/** `sound: true` means the clip needs audio to answer (shown with a tap-for-sound button). */
-export type Media = { type: 'image' | 'video'; src: string; alt: string; poster?: string; sound?: boolean }
+/** `sound: true` means the clip needs audio to answer (shown with a tap-for-sound button).
+ *  `type: "text"` is a written scenario or definition (Module 4 metrics) shown as a panel; it has no src. */
+export type Media =
+  | { type: 'image' | 'video'; src: string; alt: string; poster?: string; sound?: boolean }
+  | { type: 'text'; text: string; alt: string }
+
+/** Where a definition or number comes from. */
+export type Source = { label: string; url: string }
 
 export type Card = {
   id: string
@@ -13,6 +19,10 @@ export type Card = {
   use_when: string
   prompt_phrase: string
   media: Media
+  /** Source pages for the definition and any numbers (Module 4 onward). */
+  sources?: Source[]
+  /** A real example elsewhere in the course, e.g. a drill ad's first 3 seconds. */
+  example?: { label: string; href: string }
 }
 
 export type Module = {
@@ -24,6 +34,8 @@ export type Module = {
   categories: string[]
   /** Optional question text per category, e.g. {"shot size": "Which shot size is this?"}. */
   questions?: Record<string, string>
+  /** Label for prompt_phrase in answers. Default: "In a prompt or brief". */
+  phrase_label?: string
   lesson: string[]
   cards: Card[]
 }

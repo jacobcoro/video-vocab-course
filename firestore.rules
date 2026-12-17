@@ -1,0 +1,28 @@
+rules_version = '2';
+
+// Video Vocab Firestore rules.
+// - A learner can read and write only their own users/{uid} document.
+// - An admin (a document exists at admins/{their uid}) can read every user document.
+// - Admin documents are created by hand in the Firebase console. Clients can only check their own.
+// - Everything else is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['displayName', 'lastActive', 'progress'])
+        && request.resource.data.displayName is string && request.resource.data.displayName.size() <= 200
+        && request.resource.data.lastActive == request.time
+        && request.resource.data.progress is map;
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}

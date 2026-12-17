@@ -7,12 +7,15 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:rules": "npx -y firebase-tools@latest emulators:exec --only firestore --project demo-video-vocab 'node --test tests/rules.test.mjs'"
   },
   "dependencies": {
+    "firebase": "^13.5.1",
     "ts-fsrs": "^5.4.2"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.4"
   }

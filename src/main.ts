@@ -2,6 +2,7 @@ import './style.css'
 import { cardKey, drillsForModule, getDrill, getModule, mediaUrl, modules, type Card, type Module } from './content'
 import { drillItem, drillList } from './drill'
 import * as store from './store'
+import { initSync, isSignedInHere } from './sync-ui'
 
 const app = document.getElementById('app')!
 
@@ -103,7 +104,7 @@ function home() {
     </section>
     <section class="progress-tools">
       <h2>Your progress</h2>
-      <p>${store.totalReviews()} answers so far. Up to ${store.NEW_PER_DAY} new cards per module per day. Progress is saved in this browser only.</p>
+      <p>${store.totalReviews()} answers so far. Up to ${store.NEW_PER_DAY} new cards per module per day. ${isSignedInHere() ? 'Progress is saved in this browser and synced to your Google account.' : 'Progress is saved in this browser. Sign in with Google (top right) to sync it across devices.'}</p>
       <div class="actions">
         <button class="btn" id="export">Export progress</button>
         <label class="btn">Import progress<input type="file" id="import" accept="application/json" hidden /></label>
@@ -310,6 +311,7 @@ function route() {
   onKey(null)
   window.scrollTo(0, 0)
   const [, page, id, sub] = location.hash.split('/')
+  if (page === 'admin') return void import('./admin').then((a) => a.admin(app))
   const d = page === 'drill' && id ? getDrill(id) : undefined
   const item = d && sub ? d.items.find((x) => x.id === sub) : undefined
   if (d && item) return drillItem(app, d, item)
@@ -321,3 +323,8 @@ function route() {
 }
 window.addEventListener('hashchange', route)
 route()
+// After sign-in merges cloud progress, refresh screens that show counts. Leave study sessions alone.
+initSync(() => {
+  const page = location.hash.split('/')[1] ?? ''
+  if (page === '' || page === 'admin' || (page === 'drill' && location.hash.split('/').length === 3)) route()
+})

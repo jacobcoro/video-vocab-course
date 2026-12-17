@@ -18,10 +18,31 @@ function shuffle<T>(a: T[]): T[] {
 
 function media(c: Card, cls = '') {
   const src = mediaUrl(c.media.src)
-  return c.media.type === 'video'
-    ? `<video class="media ${cls}" src="${src}" muted loop autoplay playsinline aria-label="${esc(c.media.alt)}"></video>`
-    : `<img class="media ${cls}" src="${src}" alt="Example shot" loading="lazy" />`
+  if (c.media.type === 'video') {
+    const poster = c.media.poster ? ` poster="${mediaUrl(c.media.poster)}"` : ''
+    return `<video class="media ${cls}" src="${src}"${poster} muted loop autoplay playsinline disablepictureinpicture preload="metadata" aria-label="Example clip"></video>`
+  }
+  return `<img class="media ${cls}" src="${src}" alt="Example shot" loading="lazy" />`
 }
+
+// Only play videos that are on screen, so a lesson page with many clips stays light.
+const videoObserver = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    const v = e.target as HTMLVideoElement
+    if (e.isIntersecting) v.play().catch(() => {})
+    else v.pause()
+  }
+})
+function watchVideos() {
+  videoObserver.disconnect() // previous screen's videos are gone
+  app.querySelectorAll('video').forEach((v) => {
+    v.muted = true
+    v.defaultMuted = true
+    videoObserver.observe(v)
+  })
+}
+
+const question = (m: Module, category: string) => m.questions?.[category] ?? `Which ${category} is this?`
 
 function moduleStats(m: Module) {
   const keys = m.cards.map((c) => cardKey(m, c))
@@ -126,6 +147,7 @@ function lesson(m: Module) {
       )
       .join('')}
     <div class="actions sticky"><a class="btn primary" href="#/m/${m.id}/study">Start practice</a></div>`
+  watchVideos()
 }
 
 // ---------- Study ----------
@@ -133,7 +155,7 @@ type Session = { m: Module; queue: Card[]; done: number; firstTry: number; wrong
 
 function buildQueue(m: Module): Card[] {
   const due = m.cards.filter((c) => store.isDue(cardKey(m, c)))
-  const fresh = m.cards.filter((c) => store.isNew(cardKey(m, c))).slice(0, store.newLeftToday())
+  const fresh = shuffle(m.cards.filter((c) => store.isNew(cardKey(m, c)))).slice(0, store.newLeftToday())
   return [...shuffle(due), ...fresh]
 }
 
@@ -164,7 +186,7 @@ function next(s: Session) {
     <div class="study">
       <div class="frame">${media(card, 'question')}</div>
       <div class="panel">
-        <p class="ask">Which ${esc(card.category === 'shot size' ? 'shot size' : 'angle or framing')} is this?</p>
+        <p class="ask">${esc(question(m, card.category))}</p>
         <div class="choices">
           ${choices
             .map((c, i) => `<button class="choice" data-id="${c.id}"><kbd>${i + 1}</kbd>${esc(c.term)}</button>`)
@@ -174,6 +196,7 @@ function next(s: Session) {
       </div>
     </div>`
 
+  watchVideos()
   const buttons = [...app.querySelectorAll<HTMLButtonElement>('.choice')]
   const pick = (id: string) => answer(s, card, id, buttons)
   buttons.forEach((b) => (b.onclick = () => pick(b.dataset.id!)))

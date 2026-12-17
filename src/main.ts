@@ -19,6 +19,7 @@ function shuffle<T>(a: T[]): T[] {
 }
 
 function media(c: Card, cls = '') {
+  if (c.media.type === 'text') return `<div class="media text-card ${cls}" role="img" aria-label="${esc(c.media.alt)}"><p>${esc(c.media.text)}</p></div>`
   const src = mediaUrl(c.media.src)
   if (c.media.type === 'video') {
     const poster = c.media.poster ? ` poster="${mediaUrl(c.media.poster)}"` : ''
@@ -47,7 +48,15 @@ function watchVideos() {
 }
 
 const question = (m: Module, c: Card) =>
-  (m.questions?.[c.category] ?? `Which ${c.category} is this?`) + (c.media.sound ? ' Turn the sound on.' : '')
+  (m.questions?.[c.category] ?? `Which ${c.category} is this?`) + (c.media.type !== 'text' && c.media.sound ? ' Turn the sound on.' : '')
+
+const sources = (c: Card) =>
+  c.sources?.length
+    ? `<p class="sources">Source${c.sources.length > 1 ? 's' : ''}: ${c.sources
+        .map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`)
+        .join(' · ')}</p>`
+    : ''
+const example = (c: Card) => (c.example ? `<p class="example"><a href="${esc(c.example.href)}">${esc(c.example.label)} →</a></p>` : '')
 
 // Sound toggle for clips that need audio. Restarting the clip lets the learner hear it from the top.
 app.addEventListener('click', (e) => {
@@ -158,6 +167,7 @@ function lesson(m: Module) {
             <figcaption>
               <strong>${esc(c.term)}</strong>
               <span>${esc(c.definition)}</span>
+              ${example(c)}${sources(c)}
             </figcaption>
           </figure>`,
           )
@@ -242,7 +252,8 @@ function answer(s: Session, card: Card, pickedId: string, buttons: HTMLButtonEle
       <h3>${esc(card.term)}</h3>
       <p>${esc(card.definition)}</p>
       <p><b>Use it to:</b> ${esc(card.use_when)}</p>
-      <p><b>In a prompt or brief:</b> <code>${esc(card.prompt_phrase)}</code></p>
+      <p><b>${esc(s.m.phrase_label ?? 'In a prompt or brief')}:</b> <code>${esc(card.prompt_phrase)}</code></p>
+      ${example(card)}${sources(card)}
     </div>
     <div class="actions">
       ${

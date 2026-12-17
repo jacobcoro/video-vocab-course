@@ -132,3 +132,12 @@ code { font-size: 0.9em; background: #f0efe9; padding: 0.1rem 0.3rem; border-rad
 table.admin { border-collapse: collapse; width: 100%; font-size: 0.9rem; background: var(--card); }
 table.admin th, table.admin td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
 ol.missed li { margin: 0.3rem 0; }
+
+/* Module 4: written scenario cards, sources and real-ad examples */
+.text-card { display: flex; align-items: center; justify-content: center; aspect-ratio: auto; min-height: 9rem; padding: 1.1rem 1.2rem; background: var(--card); border: 1px solid var(--line); color: var(--fg); font-size: 1.05rem; line-height: 1.45; }
+.text-card p { margin: 0; }
+.frame .text-card.question { width: 100%; max-width: 34rem; min-height: 14rem; max-height: none; font-size: 1.2rem; }
+.term .text-card { font-size: 0.9rem; min-height: 0; }
+.sources { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
+.sources a { color: var(--muted); }
+.example { font-size: 0.85rem; margin-top: 0.3rem; }

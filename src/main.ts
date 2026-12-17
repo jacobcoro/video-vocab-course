@@ -1,5 +1,6 @@
 import './style.css'
-import { cardKey, getModule, mediaUrl, modules, type Card, type Module } from './content'
+import { cardKey, drillsForModule, getDrill, getModule, mediaUrl, modules, type Card, type Module } from './content'
+import { drillItem, drillList } from './drill'
 import * as store from './store'
 
 const app = document.getElementById('app')!
@@ -94,6 +95,7 @@ function home() {
           <div class="actions">
             <a class="btn" href="#/m/${m.id}">Lesson</a>
             <a class="btn primary ${studyable ? '' : 'disabled'}" href="#/m/${m.id}/study">${studyable ? `Study ${studyable}` : 'Nothing due'}</a>
+            ${drillsForModule(m.id).map((d) => `<a class="btn" href="#/drill/${d.id}">Drill</a>`).join('')}
           </div>
         </article>`
         })
@@ -162,6 +164,7 @@ function lesson(m: Module) {
       </div>`,
       )
       .join('')}
+    ${drillsForModule(m.id).map((d) => `<p class="drill-link"><a href="#/drill/${d.id}">Drill: ${esc(d.title)} →</a></p>`).join('')}
     <div class="actions sticky"><a class="btn primary" href="#/m/${m.id}/study">Start practice</a></div>`
   watchVideos()
 }
@@ -307,6 +310,10 @@ function route() {
   onKey(null)
   window.scrollTo(0, 0)
   const [, page, id, sub] = location.hash.split('/')
+  const d = page === 'drill' && id ? getDrill(id) : undefined
+  const item = d && sub ? d.items.find((x) => x.id === sub) : undefined
+  if (d && item) return drillItem(app, d, item)
+  if (d) return drillList(app, d)
   const m = page === 'm' && id ? getModule(id) : undefined
   if (m && sub === 'study') study(m)
   else if (m) lesson(m)

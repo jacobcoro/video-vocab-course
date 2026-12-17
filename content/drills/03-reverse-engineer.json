@@ -1,0 +1,670 @@
+{
+  "id": "reverse-engineer",
+  "module": "03-light-composition-editing",
+  "title": "Reverse-engineer a real ad",
+  "intro": "Watch a real short-form ad from the brand's own channel. For each shot, pick the shot size, the angle and the camera move. Then check your answers against the key. Terms you miss go into your review queue. The ads go from easiest (Dyson) to hardest (Chipotle).",
+  "fields": [
+    {
+      "key": "size",
+      "label": "Size",
+      "module": "01-shots",
+      "category": "shot size"
+    },
+    {
+      "key": "angle",
+      "label": "Angle",
+      "module": "01-shots",
+      "category": "angle/framing"
+    },
+    {
+      "key": "move",
+      "label": "Move",
+      "module": "02-movement-lens",
+      "category": "camera move"
+    }
+  ],
+  "items": [
+    {
+      "id": "dyson-every-room",
+      "brand": "Dyson",
+      "title": "No room is complete without a Dyson.",
+      "platform": "youtube",
+      "video_id": "KMylwmX3lvo",
+      "url": "https://www.youtube.com/shorts/KMylwmX3lvo",
+      "duration": 21.3,
+      "why": "Official Dyson channel. A simple, locked-off pattern: a wide shot where the product builds itself in stop motion, then a straight cut in to a closer shot. Good first ad for spotting shot size.",
+      "shots": [
+        {
+          "start": 0,
+          "answer": {
+            "size": "wide",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "angle": [
+              "low-angle"
+            ]
+          },
+          "edit_in": "first shot",
+          "purpose": "Hook: a kitchen, and a vacuum builds itself in stop motion."
+        },
+        {
+          "start": 4.4,
+          "answer": {
+            "size": "full",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "medium"
+            ],
+            "angle": [
+              "low-angle"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Cut in: the whole stick vacuum fills the frame."
+        },
+        {
+          "start": 6.2,
+          "answer": {
+            "size": "wide",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "angle": [
+              "low-angle"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "New room, same trick: the robot vacuum and its base appear."
+        },
+        {
+          "start": 10.7,
+          "answer": {
+            "size": "full",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "medium"
+            ],
+            "angle": [
+              "low-angle"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Cut in on the robot vacuum and its dock."
+        },
+        {
+          "start": 12.6,
+          "answer": {
+            "size": "wide",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "angle": [
+              "low-angle"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "A living room with a tree: a third product appears."
+        },
+        {
+          "start": 19.5,
+          "answer": {
+            "size": "full",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "medium"
+            ],
+            "angle": [
+              "low-angle"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Cut in on the finished product to end."
+        }
+      ]
+    },
+    {
+      "id": "stanley-flowstate",
+      "brand": "Stanley 1913",
+      "title": "No spills, all chill.",
+      "platform": "youtube",
+      "video_id": "AUkEOvRrKKQ",
+      "url": "https://www.youtube.com/shorts/AUkEOvRrKKQ",
+      "duration": 14.7,
+      "why": "Official Stanley 1913 channel. Lifestyle ad that mixes first-person product shots, a static full shot, a landscape pan and a handheld walking shot.",
+      "shots": [
+        {
+          "start": 0,
+          "answer": {
+            "size": "insert",
+            "angle": "high-angle",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "close-up"
+            ],
+            "angle": [
+              "pov",
+              "overhead"
+            ]
+          },
+          "edit_in": "first shot",
+          "purpose": "Hook: the bottle and the on-screen line together."
+        },
+        {
+          "start": 1.7,
+          "answer": {
+            "size": "insert",
+            "angle": "pov",
+            "move": "handheld"
+          },
+          "also": {
+            "size": [
+              "close-up"
+            ],
+            "angle": [
+              "high-angle"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Demo from her point of view: the lid flips open."
+        },
+        {
+          "start": 3.7,
+          "answer": {
+            "size": "full",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "wide"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Shows who and where: she sits on the grass and drinks."
+        },
+        {
+          "start": 5.5,
+          "answer": {
+            "size": "extreme-wide",
+            "angle": "eye-level",
+            "move": "pan"
+          },
+          "also": {
+            "size": [
+              "wide"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Mood: the view she is enjoying."
+        },
+        {
+          "start": 7.8,
+          "answer": {
+            "size": "medium",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "medium-wide"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Closer on her drinking: the product in use."
+        },
+        {
+          "start": 9.8,
+          "answer": {
+            "size": "close-up",
+            "angle": "overhead",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "insert"
+            ],
+            "angle": [
+              "high-angle",
+              "over-the-shoulder"
+            ],
+            "move": [
+              "handheld"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Demo: she closes the lid and picks the bottle up."
+        },
+        {
+          "start": 12.2,
+          "answer": {
+            "size": "wide",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "full"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "She walks away: the end of the moment."
+        },
+        {
+          "start": 13.5,
+          "answer": {
+            "size": "medium",
+            "angle": "eye-level",
+            "move": "tracking"
+          },
+          "also": {
+            "size": [
+              "close-up",
+              "insert"
+            ],
+            "move": [
+              "handheld"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "The bottle swinging in her hand as she walks: easy to carry."
+        }
+      ]
+    },
+    {
+      "id": "glossier-summer",
+      "brand": "Glossier",
+      "title": "Summer Capsule Collection",
+      "platform": "youtube",
+      "video_id": "QrPs5NJKG_o",
+      "url": "https://www.youtube.com/shorts/QrPs5NJKG_o",
+      "duration": 15.1,
+      "why": "Official Glossier channel. Classic beauty pattern: product inserts first, then the product on a person, then a second product. Clear changes in size and some handheld.",
+      "shots": [
+        {
+          "start": 0,
+          "answer": {
+            "size": "insert",
+            "angle": "pov",
+            "move": "handheld"
+          },
+          "also": {
+            "size": [
+              "close-up"
+            ],
+            "angle": [
+              "high-angle"
+            ]
+          },
+          "edit_in": "first shot",
+          "purpose": "Hook: the branded box in her hands tells you the brand in the first second."
+        },
+        {
+          "start": 0.8,
+          "answer": {
+            "size": "insert",
+            "angle": "pov",
+            "move": "handheld"
+          },
+          "also": {
+            "size": [
+              "close-up"
+            ],
+            "angle": [
+              "high-angle"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Unboxing: the lipstick slides out of the box."
+        },
+        {
+          "start": 1.8,
+          "answer": {
+            "size": "insert",
+            "angle": "pov",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "close-up"
+            ],
+            "angle": [
+              "high-angle"
+            ],
+            "move": [
+              "handheld"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Shows the colour of the lipstick."
+        },
+        {
+          "start": 2.8,
+          "end": 4.1,
+          "answer": {
+            "size": "insert",
+            "angle": "pov",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "close-up"
+            ],
+            "angle": [
+              "high-angle"
+            ],
+            "move": [
+              "handheld"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Holds on the product and logo so you remember them."
+        },
+        {
+          "start": 4.8,
+          "answer": {
+            "size": "insert",
+            "angle": "high-angle",
+            "move": "static"
+          },
+          "also": {
+            "angle": [
+              "overhead"
+            ],
+            "size": [
+              "close-up"
+            ]
+          },
+          "edit_in": "straight cut (after a short shot of pool water)",
+          "purpose": "Product still life by the pool: sets the summer mood."
+        },
+        {
+          "start": 5.7,
+          "answer": {
+            "size": "medium-close-up",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "medium"
+            ],
+            "move": [
+              "handheld"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Demo: a person puts the lipstick on."
+        },
+        {
+          "start": 6.6,
+          "answer": {
+            "size": "close-up",
+            "angle": "low-angle",
+            "move": "handheld"
+          },
+          "also": {
+            "angle": [
+              "eye-level"
+            ],
+            "move": [
+              "static"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Result: her face and lips up close against the sky."
+        },
+        {
+          "start": 7.8,
+          "answer": {
+            "size": "medium-close-up",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "medium"
+            ],
+            "move": [
+              "handheld"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Introduces the second product, the comb."
+        },
+        {
+          "start": 9.0,
+          "answer": {
+            "size": "close-up",
+            "angle": "eye-level",
+            "move": "handheld"
+          },
+          "also": {
+            "size": [
+              "insert"
+            ],
+            "angle": [
+              "low-angle"
+            ],
+            "move": [
+              "tilt"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Demo: the comb going through her hair."
+        },
+        {
+          "start": 10.7,
+          "end": 12.8,
+          "answer": {
+            "size": "close-up",
+            "angle": "eye-level",
+            "move": "handheld"
+          },
+          "also": {
+            "angle": [
+              "low-angle"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Personality beat: she plays with the comb and laughs before the end card."
+        }
+      ]
+    },
+    {
+      "id": "chipotle-honey-chicken",
+      "brand": "Chipotle",
+      "title": "Chipotle Honey Chicken",
+      "platform": "youtube",
+      "video_id": "8fbbZuspkpY",
+      "url": "https://www.youtube.com/shorts/8fbbZuspkpY",
+      "duration": 32.6,
+      "why": "Official Chipotle channel. A talent-led food ad with fast cuts between the person and the food, including a top-down bowl insert and a low angle with falling food. Only the first 18 seconds are scored.",
+      "shots": [
+        {
+          "start": 0,
+          "answer": {
+            "size": "medium",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "medium-wide"
+            ],
+            "angle": [
+              "high-angle"
+            ]
+          },
+          "edit_in": "first shot",
+          "purpose": "Hook: a familiar face behind the Chipotle line looks straight at you."
+        },
+        {
+          "start": 4.2,
+          "answer": {
+            "size": "medium",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "medium-close-up"
+            ],
+            "move": [
+              "handheld"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Cut in closer as he starts building the bowl."
+        },
+        {
+          "start": 6.9,
+          "answer": {
+            "size": "medium",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "medium-close-up"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Attitude beat before the reveal; it ends on black."
+        },
+        {
+          "start": 8.2,
+          "answer": {
+            "size": "insert",
+            "angle": "overhead",
+            "move": "static"
+          },
+          "also": {
+            "angle": [
+              "high-angle"
+            ],
+            "size": [
+              "close-up"
+            ]
+          },
+          "edit_in": "cut from black",
+          "purpose": "Product: the honey chicken goes into the bowl, seen from above."
+        },
+        {
+          "start": 9.9,
+          "answer": {
+            "size": "medium",
+            "angle": "low-angle",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "medium-wide"
+            ],
+            "angle": [
+              "profile"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Shows him working the line from a low, side-on angle."
+        },
+        {
+          "start": 11.1,
+          "answer": {
+            "size": "medium-close-up",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "close-up"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "He talks to camera through the glass."
+        },
+        {
+          "start": 11.8,
+          "answer": {
+            "size": "medium-close-up",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "move": [
+              "handheld"
+            ],
+            "size": [
+              "medium"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Builds energy: he rubs his gloves and reaches toward the lens."
+        },
+        {
+          "start": 13.1,
+          "answer": {
+            "size": "medium-close-up",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "angle": [
+              "low-angle"
+            ],
+            "size": [
+              "close-up"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "The chicken on the spoon, held up in front of him."
+        },
+        {
+          "start": 14.8,
+          "answer": {
+            "size": "medium-close-up",
+            "angle": "low-angle",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "medium"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Energy: food falls toward the camera from above."
+        },
+        {
+          "start": 16.0,
+          "end": 18.0,
+          "answer": {
+            "size": "medium",
+            "angle": "eye-level",
+            "move": "static"
+          },
+          "also": {
+            "size": [
+              "medium-wide"
+            ]
+          },
+          "edit_in": "straight cut",
+          "purpose": "Symmetrical stance behind the counter, setting up the next beat."
+        }
+      ]
+    }
+  ]
+}

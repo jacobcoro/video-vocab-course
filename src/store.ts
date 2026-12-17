@@ -1,0 +1,84 @@
+// Progress lives in this browser's localStorage. No account, no server.
+import { createEmptyCard, fsrs, Rating, State, TypeConvert, type Card as FsrsCard, type Grade } from 'ts-fsrs'
+
+const KEY = 'video-vocab:v1'
+export const NEW_PER_DAY = 10
+
+type Progress = {
+  version: 1
+  cards: Record<string, FsrsCard>
+  /** New cards introduced per local date, e.g. {"2026-12-17": 10}. */
+  newByDay: Record<string, number>
+  reviews: number
+}
+
+const scheduler = fsrs()
+
+const empty = (): Progress => ({ version: 1, cards: {}, newByDay: {}, reviews: 0 })
+
+function revive(raw: unknown): Progress {
+  const p = raw as Progress
+  if (!p || p.version !== 1 || typeof p.cards !== 'object') throw new Error('Not a progress file')
+  const cards: Record<string, FsrsCard> = {}
+  for (const [k, c] of Object.entries(p.cards)) cards[k] = TypeConvert.card(c)
+  return { version: 1, cards, newByDay: p.newByDay ?? {}, reviews: p.reviews ?? 0 }
+}
+
+function load(): Progress {
+  try {
+    const s = localStorage.getItem(KEY)
+    return s ? revive(JSON.parse(s)) : empty()
+  } catch {
+    return empty()
+  }
+}
+
+let state = load()
+const save = () => localStorage.setItem(KEY, JSON.stringify(state))
+
+export const today = () => {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+export const isNew = (key: string) => !state.cards[key]
+export const isDue = (key: string, now = new Date()) => {
+  const c = state.cards[key]
+  return !!c && c.due.getTime() <= now.getTime()
+}
+export const newLeftToday = () => Math.max(0, NEW_PER_DAY - (state.newByDay[today()] ?? 0))
+export const totalReviews = () => state.reviews
+export const isLearned = (key: string) => {
+  const c = state.cards[key]
+  return !!c && c.state === State.Review
+}
+
+/** Record an answer. Returns the next due date. */
+export function grade(key: string, rating: Grade): Date {
+  const now = new Date()
+  let card = state.cards[key]
+  if (!card) {
+    card = createEmptyCard(now)
+    const d = today()
+    state.newByDay[d] = (state.newByDay[d] ?? 0) + 1
+  }
+  const next = scheduler.next(card, now, rating).card
+  state.cards[key] = next
+  state.reviews++
+  save()
+  return next.due
+}
+
+export { Rating }
+
+export const exportJson = () => JSON.stringify(state, null, 2)
+
+export function importJson(text: string) {
+  state = revive(JSON.parse(text))
+  save()
+}
+
+export function reset() {
+  state = empty()
+  save()
+}

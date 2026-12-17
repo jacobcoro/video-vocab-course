@@ -1,0 +1,39 @@
+// Course content is data: one JSON file per module in content/modules/.
+// Cards carry a `media` object so later modules can use video clips
+// ({type: "video"}) and scenario drills can add their own fields.
+
+export type Media = { type: 'image' | 'video'; src: string; alt: string; poster?: string }
+
+export type Card = {
+  id: string
+  term: string
+  category: string
+  definition: string
+  use_when: string
+  prompt_phrase: string
+  media: Media
+}
+
+export type Module = {
+  id: string
+  number: number
+  title: string
+  summary: string
+  drill: string
+  categories: string[]
+  lesson: string[]
+  cards: Card[]
+}
+
+const files = import.meta.glob<Module>('../content/modules/*.json', { eager: true, import: 'default' })
+
+export const modules: Module[] = Object.values(files).sort((a, b) => a.number - b.number)
+
+export function getModule(id: string): Module | undefined {
+  return modules.find((m) => m.id === id)
+}
+
+/** Card ids are namespaced by module so modules can reuse short ids. */
+export const cardKey = (m: Module, c: Card) => `${m.id}/${c.id}`
+
+export const mediaUrl = (src: string) => import.meta.env.BASE_URL + src

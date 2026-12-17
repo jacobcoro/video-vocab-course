@@ -54,7 +54,6 @@ function moduleStats(m: Module) {
 
 // ---------- Home ----------
 function home() {
-  const newLeft = store.newLeftToday()
   app.innerHTML = `
     <section class="intro">
       <h1>Video vocabulary</h1>
@@ -64,7 +63,7 @@ function home() {
       ${modules
         .map((m) => {
           const s = moduleStats(m)
-          const studyable = s.due + Math.min(s.fresh, newLeft)
+          const studyable = s.due + Math.min(s.fresh, store.newLeftToday(m.id))
           return `
         <article class="module-card">
           <div class="module-num">Module ${m.number}</div>
@@ -85,7 +84,7 @@ function home() {
     </section>
     <section class="progress-tools">
       <h2>Your progress</h2>
-      <p>${store.totalReviews()} answers so far. New cards left today: ${newLeft}. Progress is saved in this browser only.</p>
+      <p>${store.totalReviews()} answers so far. Up to ${store.NEW_PER_DAY} new cards per module per day. Progress is saved in this browser only.</p>
       <div class="actions">
         <button class="btn" id="export">Export progress</button>
         <label class="btn">Import progress<input type="file" id="import" accept="application/json" hidden /></label>
@@ -155,7 +154,7 @@ type Session = { m: Module; queue: Card[]; done: number; firstTry: number; wrong
 
 function buildQueue(m: Module): Card[] {
   const due = m.cards.filter((c) => store.isDue(cardKey(m, c)))
-  const fresh = shuffle(m.cards.filter((c) => store.isNew(cardKey(m, c)))).slice(0, store.newLeftToday())
+  const fresh = shuffle(m.cards.filter((c) => store.isNew(cardKey(m, c)))).slice(0, store.newLeftToday(m.id))
   return [...shuffle(due), ...fresh]
 }
 
@@ -277,7 +276,7 @@ function finish(s: Session) {
       ${
         s.done
           ? `<p>You finished ${s.done} card${s.done === 1 ? '' : 's'}. ${s.firstTry} right on the first try.</p>`
-          : `<p>Nothing is due right now. New cards left today: ${store.newLeftToday()}.</p>`
+          : `<p>Nothing is due right now. New cards left today: ${store.newLeftToday(s.m.id)}.</p>`
       }
       <div class="actions">
         <a class="btn" href="#/m/${s.m.id}">Back to lesson</a>

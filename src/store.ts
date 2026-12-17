@@ -2,12 +2,13 @@
 import { createEmptyCard, fsrs, Rating, State, TypeConvert, type Card as FsrsCard, type Grade } from 'ts-fsrs'
 
 const KEY = 'video-vocab:v1'
+/** New cards per module per day. */
 export const NEW_PER_DAY = 10
 
 type Progress = {
   version: 1
   cards: Record<string, FsrsCard>
-  /** New cards introduced per local date, e.g. {"2026-12-17": 10}. */
+  /** New cards introduced per local date and module, e.g. {"2026-12-17|01-shots": 10}. */
   newByDay: Record<string, number>
   reviews: number
 }
@@ -46,7 +47,8 @@ export const isDue = (key: string, now = new Date()) => {
   const c = state.cards[key]
   return !!c && c.due.getTime() <= now.getTime()
 }
-export const newLeftToday = () => Math.max(0, NEW_PER_DAY - (state.newByDay[today()] ?? 0))
+const dayKey = (moduleId: string) => `${today()}|${moduleId}`
+export const newLeftToday = (moduleId: string) => Math.max(0, NEW_PER_DAY - (state.newByDay[dayKey(moduleId)] ?? 0))
 export const totalReviews = () => state.reviews
 export const isLearned = (key: string) => {
   const c = state.cards[key]
@@ -59,7 +61,7 @@ export function grade(key: string, rating: Grade): Date {
   let card = state.cards[key]
   if (!card) {
     card = createEmptyCard(now)
-    const d = today()
+    const d = dayKey(key.split('/')[0]) // card keys are "<moduleId>/<cardId>"
     state.newByDay[d] = (state.newByDay[d] ?? 0) + 1
   }
   const next = scheduler.next(card, now, rating).card

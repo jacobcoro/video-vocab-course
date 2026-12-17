@@ -63,7 +63,7 @@ export function drillItem(app: HTMLElement, d: Drill, item: DrillItem) {
             .map(
               (s, i) => `
             <li class="shot" data-i="${i}">
-              <button type="button" class="seek" data-t="${s.start}">▶ ${fmt(s.start)}–${fmt(ends[i])}</button>
+              <button type="button" class="seek" data-t="${s.start}">▶ ${s.start.toFixed(1)}–${ends[i].toFixed(1)} s</button>
               <div class="selects">
                 ${d.fields
                   .map(
